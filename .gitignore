@@ -1,0 +1,20 @@
+# 构建产物
+build/
+*.exe
+*.o
+*.obj
+*.out
+dijkstra
+graph_gen
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

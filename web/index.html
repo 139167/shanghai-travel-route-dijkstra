@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+  <title>Shanghai Travel Guide Planning - Dijkstra</title>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header Styles */
+    header {
+      background-color: #7db448;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    /* Navigation Styles */
+    nav {
+      background-color: #b0be29;
+      padding: 10px;
+    }
+
+    ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    li {
+      margin: 0 10px;
+    }
+
+    a {
+      text-decoration: none;
+      color: #255d64;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    /* Footer Styles */
+    footer {
+      background-color: #7db448;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* Button Styles */
+    button {
+      padding: 10px 20px;
+      background-color: #7db448;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #002fff;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>欢迎来到上海市旅游景点的路径规划网站</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#applications">Applications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="about">
+    <h2>Introduction</h2>
+    <p>
+      Dijkstra's algorithm is a popular algorithm for finding the shortest
+      path between nodes in a graph. It was named after the Dutch computer
+      scientist Edsger W. Dijkstra, who published the algorithm in 1956.
+    </p>
+    <p>
+      The algorithm works by maintaining a priority queue of vertices,
+      initially containing only the starting vertex. The algorithm then
+      repeatedly extracts the vertex with the smallest distance from the
+      source and relaxes its neighboring vertices. The distance to a vertex is
+      calculated as the sum of the distance from the source and the weight of
+      the edge connecting them.
+    </p>
+    <p>
+      When all vertices have been visited, or when the destination vertex has
+      been reached, the algorithm terminates and returns the shortest path
+      between the source and the destination.
+    </p>
+    <p>
+      Dijkstra's algorithm guarantees finding the shortest path between two
+      nodes in a graph with non-negative edge weights. It is especially useful
+      for finding the shortest path in a weighted, directed graph where the
+      distances may vary between different paths. The algorithm has a time
+      complexity of O((E + V) log V), where V is the number of vertices and E
+      is the number of edges.
+    </p>
+    <p>
+      This website is used for calculating shortest paths between two nodes in
+      a graph. Users can define their own graph.
+    </p>
+  </section>
+
+  <section id="applications">
+    <h2>Applications</h2>
+    <p>
+      This section discusses how to use Dijkstra's algorithm in real life. You
+      are able to use Dijkstra's algorithm to solve shortest paths problem in
+      this website.
+    </p>
+    <img src="Figure.png" alt="Dijkstra's algorithm" />
+    <p>
+      The image above shows the shortest path between two nodes in the graph.
+    </p>
+    <img src="Index.png" alt="Index" />
+    <p>
+      The image above shows the name of the nodes in the graph.
+    </p>
+    <p id="dijkstra"></p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      If you have any questions, feedback, or improvement ideas, feel free to
+      open an issue on the GitHub repository.
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 Dijkstra Website.</p>
+  </footer>
+
+  <script>
+    // JavaScript code here
+    const graph = {
+      '0': { '1': 67, '2': 28, '3': 27, '5': 98, '8': 129, '9': 73, '10': 159, '11': 71 }, // A = 0
+      '1': { '9': 76, '11': 98 }, // B = 1
+      '2': { '3': 19, '5': 96, '9': 75, '11': 70 }, // C = 2
+      '3': { '5': 68, '8': 122, '9': 71, '11': 57 }, // D = 3
+      '4': { '5': 67, '6': 127, '7': 37, '8': 121 }, // E = 4
+      '5': { '2': 96, '3': 68, '4': 67, '6': 43, '7': 117, '8': 96, '9': 140, '11': 111 }, // F = 5
+      '6': { '4': 127, '5': 43, '9': 176 }, // G = 6
+      '7': { '4': 37, '5': 117 }, // H = 7
+      '8': { '3': 122, '4': 121, '5': 96 }, // I = 8
+      '9': { '1': 76, '2': 75, '3': 71, '5': 140, '10': 88, '11': 97 }, // J = 9
+      '10': { '0': 159, '9': 88 }, // K = 10
+      '11': { '1': 71, '2': 98, '3': 70, '4': 57, '5': 111, '9': 97 }, // L = 11
+    };
+
+    class PriorityQueue {
+      constructor() {
+        this.items = [];
+      }
+
+      enqueue(element, priority) {
+        const queueElement = { element, priority };
+        let added = false;
+
+        for (let i = 0; i < this.items.length; i++) {
+          if (queueElement.priority < this.items[i].priority) {
+            this.items.splice(i, 0, queueElement);
+            added = true;
+            break;
+          }
+        }
+
+        if (!added) {
+          this.items.push(queueElement);
+        }
+      }
+
+      dequeue() {
+        return this.isEmpty() ? null : this.items.shift();
+      }
+
+      isEmpty() {
+        return this.items.length === 0;
+      }
+    }
+
+    function dijkstraPathLength(graph, startNode, endNode) {
+      const distances = {};
+      const visited = {};
+      const queue = [];
+
+      for (let node in graph) {
+        distances[node] = Infinity;
+      }
+
+      distances[startNode] = 0;
+      queue.push(startNode);
+
+      while (queue.length) {
+        let currentNode = queue.shift();
+        visited[currentNode] = true;
+
+        for (let neighbor in graph[currentNode]) {
+          let distance = graph[currentNode][neighbor];
+          let totalDistance = distances[currentNode] + distance;
+
+          if (totalDistance < distances[neighbor]) {
+            distances[neighbor] = totalDistance;
+          }
+
+          if (!visited[neighbor]) {
+            queue.push(neighbor);
+          }
+        }
+      }
+
+      return distances[endNode];
+    }
+
+    function dijkstraPath(graph, startNode, endNode) {
+      const distances = {};
+      const previous = {};
+      const queue = new PriorityQueue();
+
+      for (let node in graph) {
+        distances[node] = Infinity;
+        queue.enqueue(node, Infinity);
+        previous[node] = null;
+      }
+
+      distances[startNode] = 0;
+      queue.enqueue(startNode, 0);
+
+      while (!queue.isEmpty()) {
+        const currentNode = queue.dequeue().element;
+
+        for (let neighbor in graph[currentNode]) {
+          const distance = distances[currentNode] + graph[currentNode][neighbor];
+
+          if (distance < distances[neighbor]) {
+            distances[neighbor] = distance;
+            previous[neighbor] = currentNode;
+            queue.enqueue(neighbor, distance);
+          }
+        }
+      }
+
+      // Reconstruct the path
+      const path = [];
+      let node = endNode;
+
+      while (node !== null) {
+        path.unshift(node);
+        node = previous[node];
+      }
+
+      // Check if a path was found
+      return path.length > 0 ? path : null;
+    }
+
+    const NodeButton = document.createElement("button");
+    NodeButton.textContent = "Choose Node";
+    NodeButton.addEventListener("click", function () {
+      const startNode = prompt("Enter the start node:");
+      if (startNode !== null) {
+        const endNode = prompt("Enter the end node:");
+        if (endNode !== null) {
+          const pathResult = dijkstraPath(graph, startNode, endNode);
+          const pathLength = dijkstraPathLength(graph, startNode, endNode);
+          displayResult(pathResult, pathLength, document.getElementById("dijkstra"));
+        }
+      }
+    });
+
+    function displayResult(pathResult, pathLength, parentElement) {
+      parentElement.innerHTML = "";
+      const pathParagraph = document.createElement("p");
+      pathParagraph.textContent = "Shortest Path: " + (pathResult ? pathResult.join(" -> ") : "No path found");
+      parentElement.appendChild(pathParagraph);
+
+      const lengthParagraph = document.createElement("p");
+      lengthParagraph.textContent = "Shortest Time Usage: " + (pathResult ? pathLength : "N/A");
+      parentElement.appendChild(lengthParagraph);
+    }
+
+    document.getElementById("dijkstra").appendChild(NodeButton);
+  </script>
+  <noscript>
+    <p>
+      JavaScript is required to run this website. Please enable it in your
+      browser. Otherwise, the website will be unavailable for work. Thank you.
+    </p>
+  </noscript>
+</body>
+
+</html>
