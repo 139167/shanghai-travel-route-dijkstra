@@ -1,0 +1,4 @@
+# GitHub Linguist 语言统计规则
+# web/ 是一个静态展示页（相当于文档），不参与语言统计；
+# 否则 index.html 的字节数会压过 C++ 源码，仓库徽章会显示成 "HTML"。
+web/* linguist-documentation
