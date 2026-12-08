@@ -1,4 +1,10 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <climits>
+#include <iostream>
+#include <queue>
+#include <utility>
+#include <vector>
+
 using namespace std;
 
 using Graph = vector<vector<pair<int, int>>>;  // 邻接表：graph[u] = {(v, w), ...}

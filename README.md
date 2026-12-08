@@ -79,7 +79,7 @@ Vertices: 0..11
 Source = 0
 Target = 6
 
-Shortest distance from 0 to 6: 176
+Shortest distance from 0 to 6: 138
 Shortest path: 0 -> 3 -> 5 -> 6
 ```
 

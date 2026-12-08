@@ -1,4 +1,9 @@
-#include <bits/stdc++.h>
+#include <cstdlib>
+#include <ctime>
+#include <iostream>
+#include <utility>
+#include <vector>
+
 using namespace std;
 
 vector<vector<pair<int, int>>> generate_random_graph(int num_vertices, int num_edges) {
